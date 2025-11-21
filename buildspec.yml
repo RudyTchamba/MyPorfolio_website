@@ -1,0 +1,20 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo Installing dependencies...
+  pre_build:
+    commands:
+      - echo start prebuild and end it here
+  build:
+    commands:
+      - echo Running build
+  post_build:
+    commands:
+      - echo Build completed successfully
+
+artifacts:
+  files:
+    - "**/*"
+  base-directory: . # the base directory of the artifacts
