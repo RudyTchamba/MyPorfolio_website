@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Original photographs: they carry location metadata. Never commit them.
+images/

@@ -1,0 +1,106 @@
+/* Chart marks. Colours were checked with the palette validator against each dashboard's own surface,
+   in both themes. Text keeps the ink colours; only marks take a series colour. */
+.adm-a { --viz-1: #cf5213; --viz-2: #0a8f66; --viz-3: #5b57d6; --viz-good: #006c10; --viz-bad: #b3261e; }
+:root[data-theme='dark'] .adm-a { --viz-1: #e2691f; --viz-2: #16a085; --viz-3: #9584ee; --viz-good: #53c556; --viz-bad: #ff9a92; }
+.adm-c { --viz-1: #557d00; --viz-2: #2a6fdb; --viz-3: #d4438a; --viz-good: #006c10; --viz-bad: #b3261e; }
+:root[data-theme='dark'] .adm-c { --viz-1: #6f9e12; --viz-2: #3f86e6; --viz-3: #d9568f; --viz-good: #53c556; --viz-bad: #ff9a92; }
+.adm { --viz-before: var(--ink-2); }
+
+.viz-box { position: relative; min-width: 0; display: flex; flex-direction: column; flex: 1 0 auto; }
+
+/* Trend */
+.viz-line { position: relative; width: 100%; min-width: 0; }
+.viz-line svg { position: absolute; left: 0; top: 0; display: block; touch-action: pan-y; border-radius: 6px; }
+.viz-grid { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+.viz-tick { fill: var(--ink-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.viz-area { fill: var(--viz-1); fill-opacity: .1; stroke: none; }
+.viz-stroke { fill: none; stroke: var(--viz-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.viz-open { stroke: var(--viz-1); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+.viz-dot-open { fill: var(--surface); stroke: var(--viz-1); }
+.viz-before { fill: none; stroke: var(--viz-before); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.viz-cross { stroke: var(--ink-2); stroke-width: 1; }
+.viz-dot { fill: var(--viz-1); stroke: var(--surface); stroke-width: 2; }
+.viz-dot-before { fill: var(--viz-before); }
+
+/* Tooltip */
+.viz-tip { position: absolute; z-index: 5; width: max-content; max-width: 240px; padding: 8px 11px; display: grid; gap: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 14px 30px -14px rgb(0 0 0 / .45); font-size: 12.5px; line-height: 1.35; pointer-events: none; animation: viz-in .14s ease-out; }
+.viz-tip[data-side='right'] { translate: 12px 0; }
+.viz-tip[data-side='left'] { translate: calc(-100% - 12px) 0; }
+.viz-tip-above { translate: -50% calc(-100% - 8px); }
+.viz-tip > span { color: var(--ink-2); }
+.viz-tip p { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.viz-tip strong { color: var(--ink); font-size: 14px; }
+.viz-key { flex: none; width: 12px; height: 2px; background: var(--viz-1); }
+.viz-key-before { background: repeating-linear-gradient(90deg, var(--viz-before) 0 4px, transparent 4px 6px); }
+@keyframes viz-in { from { opacity: 0; } }
+
+/* Ranked bars: square at the baseline, rounded at the end */
+.viz-bars { display: grid; gap: 4px; }
+.viz-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding: 5px 6px; margin-inline: -6px; border-radius: 8px; transition: background var(--dur-1); }
+.viz-bars li:hover, .viz-bars li:focus-visible { background: var(--thumb); }
+.viz-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viz-bar-value { display: flex; align-items: center; gap: 8px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.viz-track { grid-column: 1 / -1; display: block; height: 7px; background: var(--thumb); border-radius: 0 4px 4px 0; overflow: hidden; }
+.viz-track i { display: block; height: 100%; width: calc(var(--w) * 100%); min-width: 2px; background: var(--viz-1); border-radius: 0 4px 4px 0; transition: width .6s var(--ease-out); animation: viz-grow .7s var(--ease-out); }
+@keyframes viz-grow { from { width: 0; } }
+
+/* Paired columns */
+.viz-columns { display: flex; align-items: stretch; flex: 1; gap: 8px; padding-top: 18px; }
+.viz-columns li { flex: 1 1 0; min-width: 0; display: grid; grid-template-rows: minmax(168px, 1fr) auto; gap: 8px; border-radius: 8px; padding: 2px 0; }
+.viz-columns li:hover, .viz-columns li:focus-visible { background: var(--thumb); }
+.viz-column-plot { display: flex; align-items: flex-end; justify-content: center; gap: 2px; border-bottom: 1px solid var(--line); }
+.viz-column-plot i { position: relative; width: 40%; max-width: 20px; height: calc(var(--h) * 100%); min-height: 2px; background: var(--viz-1); border-radius: 4px 4px 0 0; transition: height .6s var(--ease-out); animation: viz-rise .7s var(--ease-out); }
+.viz-column-plot i.viz-column-before { background: var(--viz-before); opacity: .38; }
+.viz-column-plot b { position: absolute; bottom: calc(100% + 3px); left: 50%; translate: -50% 0; font-size: 11.5px; font-weight: 650; font-style: normal; font-variant-numeric: tabular-nums; }
+.viz-column-label { font-size: 11px; line-height: 1.25; text-align: center; color: var(--ink-2); }
+@keyframes viz-rise { from { height: 0; } }
+
+/* Ring */
+.viz-donut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 26px; }
+.viz-ring { position: relative; width: 168px; height: 168px; flex: none; }
+.viz-ring svg { width: 100%; height: 100%; overflow: visible; }
+.viz-ring circle { transition: stroke-width var(--dur-2) var(--ease-out); }
+.viz-ring p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.viz-ring p strong { font-size: 24px; font-weight: 700; line-height: 1.1; }
+.viz-ring p span { font-size: 12px; color: var(--ink-2); }
+.viz-donut ul { flex: 1 1 190px; display: grid; gap: 2px; }
+.viz-donut li button { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 44px; align-items: center; gap: 9px; width: 100%; min-height: 34px; padding: 0 6px; border-radius: 8px; text-align: left; }
+.viz-donut li button:hover { background: var(--thumb); }
+.viz-donut li i { width: 10px; height: 10px; border-radius: 3px; }
+.viz-donut li strong { font-weight: 650; font-variant-numeric: tabular-nums; }
+.viz-donut li em { font-style: normal; font-size: 12.5px; color: var(--ink-2); text-align: right; }
+.viz-donut li button[data-off='true'] { opacity: .5; }
+.viz-donut li button[data-off='true'] span { text-decoration: line-through; }
+
+/* Week by hour: one hue, darker for more */
+.adm table.viz-heat { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 2px; }
+.adm table.viz-heat th, .adm table.viz-heat td { padding: 0; border: 0; height: 26px; }
+.adm table.viz-heat th { font-size: 11px; font-weight: 500; color: var(--ink-2); text-align: left; overflow: visible; white-space: nowrap; }
+.adm table.viz-heat thead th:first-child { width: 36px; }
+.adm table.viz-heat tbody tr:hover, .adm table.viz-heat tr { background: transparent; }
+.adm table.viz-heat td { border-radius: 4px; background: color-mix(in srgb, var(--viz-1) calc(8% + var(--v) * 92%), var(--surface)); transition: background var(--dur-2); }
+.adm table.viz-heat td[data-zero='true'] { background: var(--thumb); }
+.adm table.viz-heat td:hover, .adm table.viz-heat td:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+.viz-scale { display: flex; align-items: center; justify-content: flex-end; gap: 3px; margin-top: 8px; font-size: 11.5px; color: var(--ink-2); }
+.viz-scale i { width: 14px; height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--viz-1) calc(8% + var(--v) * 92%), var(--surface)); }
+.viz-scale i:first-of-type { margin-left: 5px; }
+.viz-scale i:last-of-type { margin-right: 5px; }
+
+.viz-spark { display: block; max-width: 100%; }
+.viz-spark polyline { fill: none; stroke: var(--viz-1); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* Narrow panels: the columns lie down, so their names stay readable. */
+@container panel (max-width: 430px) {
+    .viz-columns li { grid-template-rows: auto; }
+    .viz-columns { flex-direction: column; align-items: stretch; padding-top: 0; }
+    .viz-columns li { grid-template-columns: 92px minmax(0, 1fr); align-items: center; }
+    .viz-column-label { grid-column: 1; grid-row: 1; text-align: left; min-height: 0; }
+    .viz-column-plot { grid-column: 2; grid-row: 1; flex-direction: column; align-items: flex-start; justify-content: center; height: auto; gap: 2px; padding-right: 44px; border-bottom: 0; border-left: 1px solid var(--line); }
+    .viz-column-plot i { width: calc(var(--h) * 100%); max-width: none; height: 12px; min-height: 0; min-width: 2px; border-radius: 0 4px 4px 0; animation: viz-grow .7s var(--ease-out); }
+    .viz-column-plot i.viz-column-before { height: 6px; }
+    .viz-column-plot b { bottom: auto; left: calc(100% + 6px); top: 50%; translate: 0 -50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .viz-track i, .viz-column-plot i, .viz-tip { animation: none !important; transition: none !important; }
+}
