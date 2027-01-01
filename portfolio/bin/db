@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# A private PostgreSQL cluster in .pgdata/, owned by you and listening on localhost only.
+# Usage: bin/db start | stop | status
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+setting() { grep -E "^$1=" .env | head -1 | cut -d= -f2- | tr -d '"'; }
+PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1 || true)}"
+[ -x "$PGBIN/initdb" ] || PGBIN="$(dirname "$(command -v initdb || echo /missing/initdb)")"
+DATA="$PWD/.pgdata"
+PORT="$(setting DB_PORT)"; USER_="$(setting DB_USERNAME)"; PASSWORD="$(setting DB_PASSWORD)"; NAME="$(setting DB_DATABASE)"
+
+create_databases() {
+  for db in "$NAME" "${NAME}_test" "${NAME}_e2e"; do
+    if command -v "$PGBIN/createdb" >/dev/null 2>&1; then
+      PGPASSWORD="$PASSWORD" "$PGBIN/createdb" -h 127.0.0.1 -p "$PORT" -U "$USER_" "$db" 2>/dev/null || true
+    else
+      docker compose exec -T db createdb -U "$USER_" "$db" >/dev/null 2>&1 || true
+    fi
+  done
+}
+
+case "${1:-start}" in
+start)
+  # Another server already on the port (docker compose, for instance) is used as it is.
+  if ! { [ -f "$DATA/postmaster.pid" ] && "$PGBIN/pg_ctl" -D "$DATA" status >/dev/null 2>&1; } &&
+    (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; then
+    create_databases
+    echo "Using the PostgreSQL already listening on 127.0.0.1:$PORT"
+    exit 0
+  fi
+  if [ ! -f "$DATA/PG_VERSION" ]; then
+    [ -n "$PASSWORD" ] || { echo "Set DB_PASSWORD in .env first." >&2; exit 1; }
+    pwfile="$(mktemp)"; trap 'rm -f "$pwfile"' EXIT
+    printf '%s' "$PASSWORD" > "$pwfile"
+    "$PGBIN/initdb" -D "$DATA" -U "$USER_" --pwfile="$pwfile" --auth=scram-sha-256 -E UTF8 >/dev/null
+  fi
+  "$PGBIN/pg_ctl" -D "$DATA" status >/dev/null 2>&1 ||
+    "$PGBIN/pg_ctl" -D "$DATA" -l "$DATA/server.log" -w -o "-p $PORT -h 127.0.0.1 -k ''" start >/dev/null
+  create_databases
+  echo "PostgreSQL is running on 127.0.0.1:$PORT"
+  ;;
+stop) "$PGBIN/pg_ctl" -D "$DATA" stop ;;
+status) "$PGBIN/pg_ctl" -D "$DATA" status ;;
+*) echo "Usage: bin/db start|stop|status" >&2; exit 1 ;;
+esac

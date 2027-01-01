@@ -1,0 +1,7 @@
+.consent-banner { position: fixed; z-index: 60; inset: auto 16px 16px auto; max-width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 16px; border: 1px solid var(--line, #8886); border-radius: 14px; background: var(--surface, Canvas); color: var(--ink, CanvasText); box-shadow: 0 12px 40px rgb(0 0 0 / .18); font-size: 14px; }
+.consent-banner p { margin: 0 0 12px; }
+.consent-banner a { text-decoration: underline; }
+.consent-actions { display: flex; gap: 8px; }
+/* Both answers look the same: refusing is as easy as accepting. */
+.consent-actions button { flex: 1; min-height: 44px; border: 1px solid var(--ink, CanvasText); border-radius: 9px; background: transparent; color: inherit; font-weight: 600; cursor: pointer; }
+.consent-settings { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

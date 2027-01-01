@@ -1,0 +1,12 @@
+/* Direction A. The files under site/ are the prototype's own styles; extra.css holds what the real
+   site needs beyond them. */
+@import './site/base.css';
+@import './site/stage.css';
+@import './site/photos.css';
+@import './site/scenes.css';
+@import './site/journey.css';
+@import './site/research.css';
+@import './site/drawings.css';
+@import './site/tools.css';
+@import './site/extra.css';
+@import './admin.css';

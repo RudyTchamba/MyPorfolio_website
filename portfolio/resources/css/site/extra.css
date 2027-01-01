@@ -1,0 +1,77 @@
+/* What the real site needs and the prototype did not: keyboard aids, states of missing content,
+   submenus, Markdown from the dashboard and the blocks of custom pages. Same tokens, same manner. */
+.skip { position: absolute; left: 12px; top: -80px; z-index: var(--z-toast); padding: 10px 16px; border-radius: var(--r-pill); background: var(--ink); color: var(--bg); font-weight: 600; }
+.skip:focus { top: 12px; }
+.a main:focus { outline: none; }
+.a-notice { padding: 10px 16px; margin-block: 12px; border: 1px dashed var(--line); border-radius: 12px; font-size: 14px; color: var(--ink-2); }
+.preview-note { position: sticky; top: calc(var(--nav-h) + 8px); z-index: 20; width: fit-content; margin-inline: auto; background: var(--surface); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.a-foot .consent-settings { font-size: 13px; text-decoration: underline; }
+.a-foot > p:not(.a-foot-name) { color: var(--ink-2); }
+.error-page { display: grid; justify-items: start; align-content: center; gap: 16px; min-height: 80svh; padding: var(--gutter); }
+.error-page h1 { font-size: clamp(80px, 18vw, 220px); }
+
+/* Submenus: listed under their parent in the rail and the open phone menu, a small panel under the top bar. */
+.a .nav ul.nav-sub { flex-direction: column; gap: 2px; }
+html[data-nav='horizontal'] .a .nav li[data-children] { position: relative; }
+html[data-nav='horizontal'] .a .nav ul.nav-sub { position: absolute; left: 0; top: 100%; display: none; min-width: 200px; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -20px rgb(0 0 0 / .45); }
+html[data-nav='horizontal'] .a .nav li[data-children]:is(:hover, :focus-within) > ul.nav-sub { display: flex; }
+html[data-nav='vertical'] .a .nav ul.nav-sub { margin: 2px 0 6px 26px; }
+@media (max-width: 1099px) { html[data-nav] .a .nav ul.nav-sub { position: static; display: flex; box-shadow: none; background: none; padding: 0; margin: 0; } html[data-nav='horizontal'] .a .nav li[data-children] { display: flex; gap: 2px; } html[data-nav='horizontal'] .a .nav ul.nav-sub { flex-direction: row; } }
+
+/* Markdown written in the dashboard. */
+.prose { display: grid; gap: 14px; max-width: 68ch; }
+.prose h2, .prose h3, .prose h4 { margin-top: 10px; }
+.a .prose h2 { font-size: 28px; }
+.a .prose h3 { font-size: 22px; }
+.prose ul { list-style: disc; padding-left: 22px; display: grid; gap: 6px; }
+.prose ol { list-style: decimal; padding-left: 22px; display: grid; gap: 6px; }
+.prose a { text-decoration: underline; text-underline-offset: 4px; }
+.prose pre { overflow-x: auto; padding: 14px; border-radius: 12px; background: var(--surface); }
+.prose blockquote { margin: 0; padding-left: 16px; border-left: 4px solid var(--accent-fill); }
+
+/* When there is no photograph or drawing to stand beside a text. */
+html[data-nav] .a-bio[data-bare] { grid-template-columns: minmax(0, 1fr); }
+.a-soft { display: flex; flex-wrap: wrap; gap: 8px; }
+.a-soft li { padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--r-pill); font-size: 14px; }
+.a-awards li[data-unranked] > div { grid-column: 2; }
+.a-plate-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.a-cert-image img { width: 100%; height: 100%; object-fit: contain; }
+.a-cert-shot img { width: 100%; max-width: 900px; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+.a-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: var(--s-5); padding-bottom: var(--s-8); }
+.a-shots img { width: 100%; height: auto; border-radius: 16px; }
+.a-shots figcaption, .a-figure-block figcaption, .ar-inline-figure figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.ar-figure img, .ar-inline-figure img { width: 100%; height: auto; border-radius: 16px; }
+.ax-images { display: flex; flex-wrap: wrap; gap: 12px; }
+.ax-images img { width: min(100%, 320px); border-radius: 12px; }
+
+/* Custom pages. */
+.block { position: relative; isolation: isolate; padding-block: var(--s-7); }
+.tone-surface { position: absolute; inset: 0; z-index: -1; }
+.tone-quiet .tone-surface { background: var(--surface); }
+.tone-ink { color: var(--on-chapter); --ink-2: #b9cbc2; }
+.tone-ink .tone-surface { background: var(--chapter); }
+@media (max-width: 767px) { .hide-mobile { display: none; } }
+.a-lead { display: grid; gap: var(--s-7); align-items: center; }
+.a-lead[data-image='true'] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+.a .a-lead h1, .a .a-lead h2 { font-size: clamp(44px, 7vw, 108px); }
+.a-lead > div { display: grid; justify-items: start; gap: 20px; }
+.a-lead img, .a-figure-block img, .a-columns img { width: 100%; height: auto; border-radius: 20px; }
+.a-split { display: grid; gap: var(--s-6); }
+@media (min-width: 900px) { .a-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); } .a-split > .prose:only-child { grid-column: 1 / -1; } }
+.a-video { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--chapter); color: var(--on-chapter); }
+.a-video iframe, .a-video button { width: 100%; height: 100%; border: 0; }
+.a-video button { display: grid; place-content: center; justify-items: center; gap: 8px; }
+.a-quote blockquote { margin: 0; max-width: 24em; font: 750 clamp(26px, 3.4vw, 48px)/1.12 var(--display); letter-spacing: -.025em; }
+.a-quote figcaption { margin-top: 14px; color: var(--ink-2); }
+.a-invite { display: grid; justify-items: start; gap: 18px; }
+.a .a-invite h2 { font-size: clamp(36px, 5vw, 76px); }
+.a-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s-5); margin: 0; }
+.a-figures div { display: flex; flex-direction: column; border-top: 2px solid currentColor; padding-top: 10px; }
+.a-figures dt { font-size: 14px; color: var(--ink-2); }
+.a-figures dd { margin: 0; font-size: 13px; color: var(--ink-2); }
+.a-figures dt + dd { order: -1; font: 800 clamp(40px, 6vw, 88px)/1 var(--display); letter-spacing: -.04em; color: inherit; }
+.a-divider { display: flex; align-items: center; gap: 16px; color: var(--ink-2); }
+.a-divider::before, .a-divider::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.a-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--s-6); }
+.a-columns > div { display: grid; gap: 12px; align-content: start; }

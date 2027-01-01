@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# The development servers: the database, Vite (hot reload and server rendering) and the site itself.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bin/db start >/dev/null
+
+# Stop everything together, so no server is left holding a port.
+trap 'trap - TERM INT EXIT; kill 0' TERM INT EXIT
+npm run dev &
+php artisan serve &
+wait -n

@@ -1,0 +1,25 @@
+/* The explanatory drawings take their colour from whatever surrounds them. */
+.gloss { font-size: 15px; opacity: .85; max-width: 62ch; }
+.gloss span { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; }
+.fig { margin: 0; width: 100%; max-width: 460px; }
+.fig figcaption { margin-top: 12px; font-size: 12.5px; opacity: .92; }
+
+.fig-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px; }
+.fig-grid b { font-size: 12.5px; font-weight: 600; opacity: .8; align-self: center; padding: 0 8px 4px 0; line-height: 1.25; }
+.fig-grid > span:not(:empty) { display: grid; place-items: center; min-height: 82px; padding: 8px; text-align: center; font-weight: 700; border: 1px solid currentColor; }
+.fig-grid > span[data-kind='bad'] { background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, currentColor 18%, transparent) 7px 8px); }
+.fig-grid > span[data-kind='good'] { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+.fig-steps ol { display: grid; }
+.fig-steps li { position: relative; display: flex; align-items: center; gap: 14px; padding-bottom: 22px; font-weight: 650; }
+.fig-steps li:last-child { padding-bottom: 0; }
+.fig-steps li::before { content: ''; position: absolute; left: 15px; top: 32px; bottom: 0; border-left: 1.5px dashed currentColor; opacity: .5; }
+.fig-steps li:last-child::before { display: none; }
+.fig-steps em { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1.5px solid currentColor; border-radius: 50%; font-style: normal; font-size: 13px; }
+
+.fig-stack ol { display: grid; gap: 4px; }
+.fig-stack li { padding: 14px 18px; border: 1px solid currentColor; font-weight: 700; }
+.fig-stack li:nth-child(1) { margin-inline: 48px; }
+.fig-stack li:nth-child(2) { margin-inline: 32px; background: color-mix(in srgb, currentColor 7%, transparent); }
+.fig-stack li:nth-child(3) { margin-inline: 16px; background: color-mix(in srgb, currentColor 12%, transparent); }
+.fig-stack li:nth-child(4) { background: color-mix(in srgb, currentColor 18%, transparent); }

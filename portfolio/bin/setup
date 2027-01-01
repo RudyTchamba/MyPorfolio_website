@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# First-time local setup. Safe to run again: it keeps your .env, database and administrator.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+composer install
+npm install
+if [ ! -f .env ]; then
+  cp .env.example .env
+  chmod 600 .env
+  sed -i "s/^DB_PASSWORD=$/DB_PASSWORD=$(openssl rand -hex 16)/" .env
+fi
+grep -q '^APP_KEY=base64:' .env || php artisan key:generate
+bin/db start
+php artisan migrate
+php artisan db:seed
+if ! php artisan tinker --execute 'echo \App\Models\User::exists() ? "yes" : "no";' 2>/dev/null | grep -q yes; then
+  php artisan portfolio:admin
+fi
+npm run build
+echo
+echo "Ready. Run:  composer dev   and open http://localhost:8000 (dashboard: /admin)"
