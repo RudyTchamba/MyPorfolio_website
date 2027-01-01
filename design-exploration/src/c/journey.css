@@ -1,0 +1,63 @@
+/* C: a register of internships on a month axis, and a transcript beside it. Columns when the page is
+   wide enough, two tabs when it is not. The test is the space available, so it holds in both modes. */
+.cj-inner { container-type: inline-size; }
+.cj-tabs { display: none; }
+.cj-columns { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+.cj-columns > section > h2 { font-size: clamp(24px, 2.4vw, 32px); margin-bottom: var(--s-4); }
+.cj-columns .c-head { margin-bottom: var(--s-4); }
+
+.cj-chart { border-top: 2px solid var(--ink); }
+.cj-chart-head, .cj-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; width: 100%; text-align: left; }
+.cj-chart-head { padding: 8px 0; font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.cj-chart-head > div { display: grid; grid-template-columns: repeat(3, 1fr); }
+.cj-chart-head > div span { border-left: 1px solid var(--line); padding-left: 6px; }
+.cj-chart > ul > li { border-bottom: 1px solid var(--line); }
+.cj-row { align-items: center; padding: 14px 0; min-height: 84px; }
+button.cj-row:hover { background: var(--thumb); }
+.cj-what { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+.cj-what > svg { flex: none; align-self: center; transition: rotate var(--dur-2) var(--ease-out); }
+.cj-chart > ul > li[data-open='true'] .cj-what > svg { rotate: 45deg; }
+.cj-what b { display: block; font-size: 21px; letter-spacing: -.015em; line-height: 1.2; }
+.cj-what small, .cj-when small { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+.cj-when { display: grid; gap: 6px; min-width: 0; }
+.cj-track { position: relative; height: 16px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 3)); }
+.cj-track i { position: absolute; top: 0; bottom: 0; min-width: 6px; background: var(--accent-fill); box-shadow: inset 0 0 0 1.5px var(--on-accent); transform-origin: left; }
+.cj-more { overflow: hidden; }
+.cj-more > div { display: grid; justify-items: start; gap: 10px; padding: 0 0 18px 26px; }
+.cj-more ul { display: grid; gap: 8px; list-style: disc; padding-left: 18px; max-width: 64ch; }
+.cj-meta { font-size: 13px; font-weight: 650; }
+
+.cj-edu { position: relative; isolation: isolate; padding: var(--s-5); color: var(--on-chapter); }
+.cj-edu-ground { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--chapter); z-index: -1; }
+.cj-edu .c-go { color: var(--on-chapter); }
+.cj-sheet li { display: grid; gap: 6px; padding: 18px 0; border-top: 1px solid rgb(255 255 255 / .22); }
+.cj-sheet h3 { font-size: 21px; line-height: 1.22; }
+.cj-sheet p { font-size: 15px; color: rgb(255 255 255 / .78); }
+.cj-sheet .cj-field { color: inherit; font-weight: 700; }
+.cj-state { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.cj-state em { font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; padding: 1px 8px; border-radius: 4px; }
+.cj-sheet li[data-ongoing='true'] .cj-state em { background: var(--accent-fill); border-color: var(--accent-fill); color: #14161a; }
+.cj-sheet a { font-size: 14px; font-weight: 650; text-decoration: underline; text-decoration-color: var(--accent-fill); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+
+@container (max-width: 879px) {
+    .cj-columns { grid-template-columns: minmax(0, 1fr); }
+    .cj-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: var(--s-5); border: 1px solid var(--line); border-radius: 10px; padding: 3px; background: var(--surface); }
+    .cj-tabs button { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 8px; min-height: 52px; padding: 6px 8px; font-weight: 700; line-height: 1.2; }
+    .cj-tabs i { position: absolute; inset: 0; border-radius: 7px; background: var(--accent-fill); z-index: -1; }
+    .cj-tabs button[aria-selected='true'] { color: var(--on-accent); }
+    .cj-tabs small { font-weight: 500; opacity: .7; }
+    .cj[data-tab='experience'] #panel-education, .cj[data-tab='education'] #panel-experience { display: none; }
+    .cj-columns > section { animation: cj-in var(--dur-3) var(--ease-out); }
+    .cj-columns:not([data-home]) > section > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@keyframes cj-in { from { opacity: 0; translate: 0 14px; } }
+/* Narrow: the organisation on one line, its bar underneath. */
+@container (max-width: 520px) {
+    .cj-chart-head > span { display: none; }
+    .cj-chart-head, .cj-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .cj-row { min-height: 0; }
+    .cj-when { padding-left: 26px; }
+    .cj-chart-head { padding-left: 26px; }
+    .cj-chart[data-compact='true'] .cj-when, .cj-chart[data-compact='true'] .cj-chart-head { padding-left: 0; }
+    .cj-more > div { padding-left: 0; }
+}

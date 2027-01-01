@@ -1,0 +1,11 @@
+# portfolio/ and design-exploration/ have their own rules. These protect the root.
+.env
+.env.*
+!.env.example
+*.log
+*.db
+
+# Personal documents and original photographs (the originals carry location metadata).
+CV_*.pdf
+design-exploration/images/
+AGENTS.md

@@ -1,0 +1,101 @@
+/* Direction A: the photographs. */
+
+/* ---------- The figure on the stage ---------- */
+.a-cast, .a-cast > * { position: absolute; inset: 0; }
+.a-cast img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+/* A dark suit on a dark stage needs a rim of light. */
+:root[data-theme='dark'] .a-cast img { filter: drop-shadow(0 0 1px rgb(235 245 240 / .55)) drop-shadow(0 0 26px rgb(190 230 210 / .22)); }
+.a-silhouette { background: var(--stage-ink); mask-size: contain; mask-position: bottom; mask-repeat: no-repeat; -webkit-mask-size: contain; -webkit-mask-position: bottom; -webkit-mask-repeat: no-repeat; }
+.a-cast-play { position: absolute; right: -18px; bottom: 14px; z-index: 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+html[data-nav='vertical'] .a-cast-play { right: auto; left: -18px; }
+.a-switch i { overflow: hidden; }
+.a-switch i[data-timed='true'] { background: var(--line); }
+.a-switch i b { position: absolute; inset: 0; background: var(--accent-fill); transform-origin: left; animation: a-time 6s linear forwards; animation-play-state: paused; }
+.a-switch i b[data-running='true'] { animation-play-state: running; }
+@keyframes a-time { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- About teaser on the home page ---------- */
+.a-about-photo > div { background: var(--chapter); }
+.a-about-photo img { object-position: 50% 0; scale: 1; translate: 0 6%; }
+.a-about-photo > div:hover img { scale: 1.08; }
+
+/* ---------- Curtains ---------- */
+.a-curtains { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-width: 0; }
+.a-curtains ul { display: flex; gap: 8px; height: 100%; min-height: 0; }
+.a-curtains li { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; border-radius: 18px; background: var(--chapter); transition: flex-grow .7s var(--ease-out); }
+.a-curtains li[data-open='true'] { flex-grow: 6; }
+.a-curtains li button { position: absolute; inset: 0; width: 100%; height: 100%; }
+.a-curtains li button:focus-visible { outline: 3px solid var(--focus); outline-offset: -5px; }
+.a-curtains img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.35) brightness(.82); transition: filter .5s; }
+.a-curtains li[data-open='true'] img { filter: none; }
+.a-curtains li[data-cut] img { object-fit: cover; }
+.a-curtains li p { position: absolute; left: 10px; right: 10px; bottom: 12px; padding: 8px 12px; border-radius: 12px; background: rgb(8 20 16 / .72); color: #f4f1e8; font-size: 13.5px; line-height: 1.35; opacity: 0; translate: 0 10px; pointer-events: none; transition: opacity .3s, translate .4s var(--ease-out); }
+.a-curtains li[data-open='true'] p { opacity: 1; translate: 0 0; transition-delay: .35s; }
+.a-curtain-time { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--accent-fill); transform-origin: left; animation: a-time 5.5s linear forwards; animation-play-state: paused; }
+.a-curtain-time[data-running='true'] { animation-play-state: running; }
+.a-curtains-play { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; }
+
+.a-bio > .a-curtains { position: sticky; top: calc(var(--nav-h) + 24px); height: min(640px, calc(100svh - var(--nav-h) - 48px)); min-height: 420px; }
+html[data-nav='vertical'] .a-bio > .a-curtains { order: 2; top: 24px; height: min(660px, calc(100svh - 48px)); }
+html[data-nav='vertical'] .a-curtains ul { flex-direction: column; }
+
+/* ---------- The longer account ---------- */
+.a-story { padding-block: var(--s-9); }
+.a-story .a-head p { max-width: 30ch; font: 750 19px/1.25 var(--display); letter-spacing: -.01em; border-left: 4px solid var(--accent-fill); padding-left: 14px; }
+.a-story-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.a-story li { display: grid; gap: 16px; align-content: center; min-height: 68svh; padding-block: 32px; border-top: 1px solid var(--line); }
+.a-story h3 { font-size: clamp(28px, 3.2vw, 46px); }
+.a-story li > p { max-width: 48ch; font-size: 19px; line-height: 1.65; }
+.a-story .a-todo strong { display: block; color: var(--ink); margin-bottom: 4px; }
+.a-story .a-todo ul { list-style: disc; padding-left: 18px; }
+.a-story .a-todo li { display: list-item; min-height: 0; padding: 0; border: 0; }
+.a-story figure { display: none; }
+.a-stagelight { position: sticky; top: calc(var(--nav-h) + 32px); height: min(620px, calc(100svh - var(--nav-h) - 64px)); }
+html[data-nav='vertical'] .a-stagelight { top: 32px; height: min(620px, calc(100svh - 64px)); }
+.a-stagelight > div { position: relative; height: 100%; overflow: hidden; border-radius: 999px 999px 24px 24px; background: var(--chapter); }
+.a-stagelight img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.a-stagelight p { position: absolute; z-index: 3; left: 16px; bottom: 16px; max-width: calc(100% - 32px); padding: 6px 12px; border-radius: 12px; background: rgb(8 20 16 / .72); color: #f4f1e8; font-size: 13.5px; }
+html[data-nav='vertical'] .a-stagelight { order: -1; }
+
+.a-research-photo { margin: 0 auto var(--s-7); }
+.a-research-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 45%; border-radius: 24px; }
+.a-research-photo figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+
+/* ---------- Sizes: the figure now stands head to foot ---------- */
+/* Desktop only: these are more specific than the tablet and phone rules, and would override them. */
+@media (min-width: 1100px) {
+    html[data-nav='horizontal'] .a-figure { right: 21%; height: min(84%, 700px); }
+    html[data-nav='horizontal'] .a-hero[data-pillar='data'] .a-figure { right: 24%; height: min(79%, 660px); }
+    html[data-nav='horizontal'] .a-hero[data-pillar='research'] .a-figure { right: 25%; height: min(76%, 630px); }
+    html[data-nav='vertical'] .a-figure { left: 5%; height: min(86%, 720px, calc((100vw - var(--rail)) * .62)); }
+    html[data-nav='vertical'] .a-hero[data-pillar='data'] .a-figure { left: 4%; height: min(82%, 690px, calc((100vw - var(--rail)) * .62)); }
+    html[data-nav='vertical'] .a-hero[data-pillar='research'] .a-figure { left: 4%; height: min(79%, 660px, calc((100vw - var(--rail)) * .62)); }
+}
+
+@media (max-width: 1099px) and (min-width: 768px) {
+    html[data-nav] .a-figure, html[data-nav] .a-hero .a-figure { height: min(64%, 640px); }
+    html[data-nav] .a-cast-play { right: auto; left: -18px; }
+    html[data-nav] .a-bio > .a-curtains { position: relative; top: auto; height: 560px; order: 0; }
+    html[data-nav] .a-bio { grid-template-columns: minmax(0, 1fr); }
+    html[data-nav='vertical'] .a-curtains ul { flex-direction: row; }
+}
+@media (max-width: 899px) {
+    .a-story-grid { grid-template-columns: minmax(0, 1fr); }
+    .a-stagelight { display: none; }
+    .a-story li { min-height: 0; }
+    .a-story figure { display: block; position: relative; margin: 0; }
+    .a-story figure img { width: 100%; aspect-ratio: 4 / 5; max-height: 72svh; object-fit: cover; border-radius: 999px 999px 24px 24px; }
+    .a-story figcaption { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
+}
+@media (max-width: 767px) {
+    html[data-nav] .a-figure, html[data-nav] .a-hero .a-figure { height: min(390px, 42svh); margin-top: -18px; margin-right: 28px; }
+    html[data-nav='vertical'] .a-figure, html[data-nav='vertical'] .a-hero .a-figure { margin: -20px 0 0 28px; }
+    html[data-nav] .a-bio > .a-curtains { position: relative; top: auto; order: 0; height: 460px; }
+    html[data-nav='vertical'] .a-curtains ul { flex-direction: column; }
+    html[data-nav='vertical'] .a-bio > .a-curtains { height: 540px; }
+    .a-story { padding-block: var(--s-7); }
+    .a-story li > p { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .a-curtains li, .a-curtains li p { transition: none; }
+}

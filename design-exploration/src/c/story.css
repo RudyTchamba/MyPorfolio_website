@@ -1,0 +1,62 @@
+/* "Beyond the CV" in C. The layout answers to the width it is given, not the window's, so it holds
+   beside the side rail as well as under the top bar. */
+.c-story { position: relative; container-type: inline-size; }
+.c-story ol { display: grid; gap: clamp(56px, 8cqw, 104px); margin-top: var(--s-7); }
+.c-story-section { scroll-margin-top: calc(var(--nav-h) + 16px); }
+html[data-nav='vertical'] .c-story-section { scroll-margin-top: 16px; }
+
+/* ---------- The line ---------- */
+.c-route { position: absolute; top: 0; bottom: 0; left: 50%; width: 40px; translate: -50% 0; pointer-events: none; }
+.c-route svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+.c-route path { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 7; vector-effect: non-scaling-stroke; }
+.c-route .c-route-ink path { stroke: var(--accent-fill); stroke-width: 7; stroke-dasharray: none; stroke-linecap: round; }
+
+/* ---------- One chapter ---------- */
+.c-chapter { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); column-gap: clamp(20px, 4cqw, 56px); align-items: center; }
+.c-chapter > * { grid-row: 1; }
+.c-chapter figure { grid-column: 1; }
+.c-stop { grid-column: 2; }
+.c-chapter-text { grid-column: 3; }
+.c-chapter:nth-child(even) figure { grid-column: 3; }
+.c-chapter:nth-child(even) .c-chapter-text { grid-column: 1; }
+
+.c-stop { z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--pebble); background: var(--band); box-shadow: 0 0 0 1.5px var(--line); font-weight: 750; font-size: 14px; transition: background var(--dur-2), box-shadow var(--dur-2), rotate var(--dur-3) var(--ease-out); }
+.c-chapter[data-reached='true'] .c-stop { background: var(--accent-fill); color: var(--on-accent); box-shadow: 0 0 0 1.5px var(--ink); rotate: 8deg; }
+
+.c-chapter figure { --from: -5deg; --to: -1.5deg; position: relative; isolation: isolate; justify-self: center; width: min(100%, 380px); aspect-ratio: 4 / 5; margin: 0; rotate: var(--from); transition: rotate .7s var(--ease-out); }
+.c-chapter:nth-child(even) figure { --from: 5deg; --to: 1.5deg; }
+.c-chapter[data-reached='true'] figure { rotate: var(--to); }
+.c-chapter figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 160px 28px 28px 28px; box-shadow: 0 24px 48px -30px rgb(0 0 0 / .5); }
+.c-chapter:nth-child(2) figure { aspect-ratio: 1; }
+.c-chapter:nth-child(2) figure img { border-radius: 50%; }
+.c-chapter:nth-child(3) figure img { border-radius: 28px 28px 28px 140px; }
+.c-chapter:nth-child(4) figure img { border-radius: var(--pebble); }
+.c-chapter:nth-child(5) figure img { border-radius: 28px 140px 28px 28px; }
+.c-loop { position: absolute; z-index: -1; left: -5%; top: -4%; width: 110%; height: 108%; overflow: visible; fill: none; stroke: var(--accent-fill); stroke-width: 9; stroke-linecap: round; }
+.c-chapter figcaption { position: absolute; left: 14px; bottom: -13px; max-width: 92%; padding: 5px 12px; border-radius: var(--r-pill); background: var(--accent-fill); color: var(--on-accent); font-size: 12.5px; font-weight: 650; line-height: 1.35; }
+
+.c-chapter-text { display: grid; gap: 16px; justify-items: start; min-width: 0; }
+.c-chapter-text h3 { font-size: clamp(24px, 3.4cqw, 34px); line-height: 1.15; }
+.c-chapter-text p { max-width: 46ch; font-size: 17.5px; line-height: 1.65; color: var(--ink-2); }
+.c-chapter-text .c-todo { border-radius: 8px 28px 28px 28px; }
+.c-chapter-text .c-todo strong { display: block; color: var(--ink); margin-bottom: 4px; }
+.c-chapter-text .c-todo ul { list-style: disc; padding-left: 18px; }
+
+/* ---------- Narrow: the line runs down the left, each photograph above its words ---------- */
+@container (max-width: 819px) {
+    .c-route { left: 16px; }
+    .c-chapter { grid-template-columns: 32px minmax(0, 1fr); column-gap: 18px; row-gap: 32px; align-items: start; }
+    .c-stop { grid-column: 1; width: 32px; height: 32px; }
+    .c-chapter figure, .c-chapter:nth-child(even) figure { grid-column: 2; justify-self: start; width: min(100%, 340px); }
+    .c-chapter .c-chapter-text, .c-chapter:nth-child(even) .c-chapter-text { grid-column: 2; grid-row: 2; }
+    .c-chapter figure img { border-radius: 100px 20px 20px 20px; }
+    .c-chapter:nth-child(2) figure img { border-radius: 50%; }
+    .c-chapter:nth-child(3) figure img { border-radius: 20px 20px 20px 90px; }
+    .c-chapter:nth-child(4) figure img { border-radius: var(--pebble); }
+    .c-chapter:nth-child(5) figure img { border-radius: 20px 90px 20px 20px; }
+    .c-chapter-text p { font-size: 16.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c-chapter figure, .c-stop { transition: none; }
+}

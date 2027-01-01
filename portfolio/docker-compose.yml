@@ -1,0 +1,21 @@
+# Optional: PostgreSQL in Docker for development and tests, for a machine without a native PostgreSQL.
+# Start it before bin/setup or composer dev; bin/db then uses it. Nothing here is a hosting setup.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-portfolio}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_DB: ${DB_DATABASE:-portfolio}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-portfolio}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  db:
